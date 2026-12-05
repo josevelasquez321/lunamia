@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -48,3 +50,18 @@ jobs:
           name: LunamiaGestion-apk
           path: LunamiaGestion-*.apk
           retention-days: 30
+
+      - name: Publicar APK en la rama apk
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/apk"
+          cp LunamiaGestion-*.apk "$RUNNER_TEMP/apk/LunamiaGestion.apk"
+          cd "$RUNNER_TEMP/apk"
+          printf "# Lunamia Gestión\n\nVersión 1.0.%s compilada desde %s.\n\nDescarga: [LunamiaGestion.apk](LunamiaGestion.apk)\n" "$GITHUB_RUN_NUMBER" "${GITHUB_SHA::7}" > README.md
+          git init -q -b apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LunamiaGestion.apk README.md
+          git commit -q -m "APK versión 1.0.${GITHUB_RUN_NUMBER}"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk
