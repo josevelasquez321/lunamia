@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#8A4B2A</color>
+    <color name="cream">#FBF7F2</color>
+    <style name="Theme.LunamiaGestion" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:colorAccent">@color/brand</item>
+    </style>
+</resources>

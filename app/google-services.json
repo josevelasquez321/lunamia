@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "798484157545",
+    "firebase_url": "https://lunamia-e7336-default-rtdb.firebaseio.com",
+    "project_id": "lunamia-e7336",
+    "storage_bucket": "lunamia-e7336.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:798484157545:android:aa2c1ff7ec31297047bef8",
+        "android_client_info": {
+          "package_name": "lunamia.gestion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuzax-WV3sO9XIIz_Yah-PjDnN1MWlDQw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
